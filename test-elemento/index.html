@@ -53,9 +53,12 @@ h1 em{font-style:italic}
 .section-title{font-family:"Newsreader",Georgia,serif;font-size:clamp(1.7rem,4vw,2.3rem);font-weight:600;margin:44px 0 6px}
 .section-sub{color:var(--muted);margin:0 0 20px;max-width:42rem}
 .elements{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.el-card{text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;color:var(--ink);transition:border-color .15s, transform .15s}
+.el-card{text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;color:var(--ink);transition:border-color .15s, transform .15s;scroll-margin-top:16px}
 .el-card:hover{transform:translateY(-2px)}
-.el-card[aria-pressed="true"]{border-color:currentColor;box-shadow:var(--shadow)}
+.el-card[aria-expanded="true"]{border-color:currentColor;box-shadow:var(--shadow)}
+.el-more{display:inline-flex;align-items:center;gap:7px;margin-top:14px;font-size:.88rem;font-weight:700;color:currentColor}
+.el-more .chev{width:9px;height:9px;border-right:2.5px solid currentColor;border-bottom:2.5px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .2s}
+.el-card[aria-expanded="true"] .el-more .chev{transform:rotate(225deg) translateY(-1px)}
 .el-card .glyph{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;margin-bottom:14px}
 .el-card h3{margin:0;font-size:1.25rem}
 .el-card .temp{margin:2px 0 10px;font-size:.85rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
@@ -65,7 +68,11 @@ h1 em{font-style:italic}
 .el-terra{color:var(--terra)} .el-terra .glyph{background:var(--terra-soft)}
 .el-acqua{color:var(--acqua)} .el-acqua .glyph{background:var(--acqua-soft)}
 .el-card h3,.el-card p{color:var(--ink)} .el-card p{color:var(--muted)}
-.profile{margin-top:14px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px}
+.profile{grid-column:1/-1;position:relative;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px;animation:profile-in .25s ease}
+@keyframes profile-in{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.profile-close{position:absolute;top:14px;right:14px;background:var(--surface2);border:0;border-radius:999px;min-height:36px;padding:6px 14px;font-size:.85rem;font-weight:700;color:var(--muted)}
+.profile-close:hover{color:var(--ink)}
+.profile-close:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .profile h3{margin:0 0 4px;font-family:"Newsreader",Georgia,serif;font-size:1.7rem;font-weight:600}
 .profile .tagline{color:var(--muted);margin:0 0 18px;font-style:italic;font-family:"Newsreader",Georgia,serif;font-size:1.1rem}
 .profile-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
@@ -237,9 +244,9 @@ button.btn-gift{border:0;font:inherit}
 
   <section id="elementi">
     <h2 class="section-title">Los cuatro elementos</h2>
-    <p class="section-sub">Cada uno corresponde a un temperamento. Toca una tarjeta para ver el perfil completo: puntos fuertes, sombra y qué ayuda a ese elemento a estar bien.</p>
+    <p class="section-sub">Cada uno corresponde a un temperamento. Toca un elemento y su perfil se abre justo debajo: puntos fuertes, sombra y qué ayuda a ese elemento a estar bien.</p>
     <div class="elements" id="elementCards"></div>
-    <div class="profile" id="profilePanel" aria-live="polite"></div>
+    <div class="profile" id="profilePanel" aria-live="polite" hidden></div>
   </section>
 
   <section class="test-shell" id="test">
@@ -438,19 +445,37 @@ ORDER.forEach(function(key){
   var b = document.createElement("button");
   b.type = "button";
   b.className = "el-card el-" + key;
-  b.setAttribute("aria-pressed", "false");
+  b.setAttribute("aria-expanded", "false");
+  b.setAttribute("aria-controls", "profilePanel");
   b.innerHTML = '<span class="glyph">' + GLYPHS[key] + '</span><h3>' + e.name + '</h3>' +
-    '<p class="temp">' + e.temp + '</p><p>' + e.short + '</p>';
-  b.addEventListener("click", function(){ showProfile(key); });
+    '<p class="temp">' + e.temp + '</p><p>' + e.short + '</p>' +
+    '<span class="el-more"><span class="el-more-text">Ver el perfil</span><span class="chev" aria-hidden="true"></span></span>';
+  b.addEventListener("click", function(){ toggleProfile(key, b); });
   b.dataset.key = key;
   cardsEl.appendChild(b);
 });
-function showProfile(key){
+var openProfileKey = null;
+function closeProfile(){
+  openProfileKey = null;
+  profileEl.hidden = true;
+  Array.prototype.forEach.call(cardsEl.querySelectorAll(".el-card"), function(c){
+    c.setAttribute("aria-expanded", "false");
+    c.querySelector(".el-more-text").textContent = "Ver el perfil";
+  });
+}
+/* Fisarmonica: el perfil se abre justo debajo de la tarjeta tocada,
+   no al final de las cuatro, para que se vea sin buscarlo. */
+function toggleProfile(key, card){
+  if (openProfileKey === key) { closeProfile(); return; }
   var e = ELEMENTS[key];
-  Array.prototype.forEach.call(cardsEl.children, function(c){
-    c.setAttribute("aria-pressed", c.dataset.key === key ? "true" : "false");
+  openProfileKey = key;
+  Array.prototype.forEach.call(cardsEl.querySelectorAll(".el-card"), function(c){
+    var active = c.dataset.key === key;
+    c.setAttribute("aria-expanded", active ? "true" : "false");
+    c.querySelector(".el-more-text").textContent = active ? "Cerrar el perfil" : "Ver el perfil";
   });
   profileEl.innerHTML =
+    '<button class="profile-close" type="button" aria-label="Cerrar el perfil de ' + e.name + '">Cerrar ✕</button>' +
     '<h3 style="color:' + e.color + '">' + e.name + ' · ' + e.temp + '</h3>' +
     '<p class="tagline">' + e.tagline + '</p>' +
     '<div class="profile-grid">' +
@@ -458,8 +483,21 @@ function showProfile(key){
       '<div><h4>La sombra</h4><p>' + e.shadow + '</p></div>' +
       '<div><h4>Qué ayuda</h4><p>' + e.help + '</p></div>' +
     '</div>';
+  profileEl.querySelector(".profile-close").addEventListener("click", function(){
+    closeProfile();
+    card.focus();
+  });
+  card.after(profileEl);
+  profileEl.hidden = false;
+  /* Si la tarjeta tocada está al borde inferior, sube lo justo para
+     que el perfil recién abierto se vea sin tener que buscarlo. */
+  requestAnimationFrame(function(){
+    var rect = profileEl.getBoundingClientRect();
+    if (rect.top > window.innerHeight - 140) {
+      card.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  });
 }
-showProfile("aria");
 
 /* Las 10 preguntas del test Elemento: A = Fuego, B = Aire, C = Agua, D = Tierra */
 var QUESTIONS = [
