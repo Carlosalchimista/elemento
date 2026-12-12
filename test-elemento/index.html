@@ -112,7 +112,30 @@ h1 em{font-style:italic}
 .opposite-note{background:var(--surface2);border-radius:16px;padding:20px 22px;margin:0 0 28px;max-width:760px}
 .opposite-note strong{display:block;margin-bottom:4px}
 .opposite-note p{margin:0;color:var(--muted)}
-.result-cta{display:flex;flex-direction:column;align-items:flex-start;gap:14px;margin:8px 0 28px}
+.result-cta{margin:8px 0 28px;max-width:760px}
+.follow-invite{text-align:center;margin:36px 0 30px}
+.follow-invite::before{content:"";display:block;width:64px;height:3px;border-radius:999px;background:var(--accent);margin:0 auto 24px}
+.follow-invite p{font-family:"Newsreader",Georgia,serif;font-style:italic;font-size:clamp(1.4rem,3.4vw,1.85rem);line-height:1.3;margin:0 auto 10px;max-width:30rem}
+.follow-invite a{display:inline-block;font-size:clamp(1.15rem,3vw,1.4rem);font-weight:800;color:var(--accent);text-decoration:none;padding:6px 10px}
+.follow-invite a:hover{text-decoration:underline}
+.follow-invite a:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:8px}
+.book-box{background:var(--surface2);border:1.5px solid var(--accent);border-radius:22px;padding:clamp(26px,4vw,38px);text-align:center;box-shadow:var(--shadow)}
+.pdf-end-title{font-family:"Newsreader",Georgia,serif;font-size:clamp(1.9rem,4.5vw,2.6rem);font-weight:600;line-height:1.12;margin:0 0 14px}
+.pdf-end-text{font-size:1.08rem;color:var(--muted);margin:0 auto 24px;max-width:36rem}
+.pdf-end-text strong{color:var(--ink)}
+.pdf-end-recognise{font-family:"Newsreader",Georgia,serif;font-size:clamp(1.35rem,3vw,1.7rem);font-weight:600;line-height:1.25;margin:34px 0 8px;text-align:center}
+.pdf-end-touch{color:var(--muted);font-weight:600;margin:0 0 14px;text-align:center}
+.element-picks{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:640px;margin:0 auto}
+.element-pick{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;
+  border-radius:999px;padding:13px 16px;font-weight:800;font-size:1rem;line-height:1.2;
+  border:1.5px solid currentColor;background:var(--surface)}
+.element-pick:hover{filter:brightness(.98)}
+.element-pick:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.element-pick.pick-fuoco{color:var(--fuoco);background:var(--fuoco-soft)}
+.element-pick.pick-aria{color:var(--aria);background:var(--aria-soft)}
+.element-pick.pick-acqua{color:var(--acqua);background:var(--acqua-soft)}
+.element-pick.pick-terra{color:var(--terra);background:var(--terra-soft)}
+@media (max-width:560px){.element-picks{grid-template-columns:1fr 1fr}}
 .btn-book{display:inline-flex;align-items:center;justify-content:center;min-height:52px;max-width:100%;
   background:transparent;color:var(--ink);border:1.5px solid var(--accent);border-radius:999px;
   padding:14px 28px;font-weight:700;font-size:1.02rem;line-height:1.3;text-align:center;text-decoration:none}
@@ -240,8 +263,23 @@ button.btn-gift{border:0;font:inherit}
       <div class="opposite-note" id="oppositeNote"></div>
 
       <div class="result-cta">
-        <button class="btn-gift" id="giftBtn" type="button">¿Te reconoces? Cuéntamelo y te espera un regalo 🎁</button>
-        <a class="btn-book" href="https://carlosvaldivia.com/libro" target="_blank" rel="noopener noreferrer">Haz clic aquí y mira el libro</a>
+        <div class="follow-invite">
+          <p>Sígueme si quieres entender por qué eres como eres</p>
+          <a href="https://www.instagram.com/conexioninconsciente/" target="_blank" rel="noopener noreferrer">@conexioninconsciente</a>
+        </div>
+        <div class="book-box">
+          <h3 class="pdf-end-title">Ya sabes tu elemento. ¿Y ahora qué?</h3>
+          <p class="pdf-end-text">En <strong>El Código de tu Naturaleza</strong> te explico cómo usarlo para cambiar a tu manera: tus etapas de 7 años, tus dos energías y un cuaderno de ejercicios para empezar hoy.</p>
+          <a class="btn-gift" href="https://carlosvaldivia.com/libro" target="_blank" rel="noopener noreferrer">Descubre el libro</a>
+        </div>
+        <p class="pdf-end-recognise">¿Te reconoces? Cuéntamelo y te espera un regalo</p>
+        <p class="pdf-end-touch">Toca tu elemento:</p>
+        <div class="element-picks">
+          <button class="element-pick pick-fuoco" type="button" data-element-key="fuoco" data-element-name="Fuego">Fuego</button>
+          <button class="element-pick pick-aria" type="button" data-element-key="aria" data-element-name="Aire">Aire</button>
+          <button class="element-pick pick-acqua" type="button" data-element-key="acqua" data-element-name="Agua">Agua</button>
+          <button class="element-pick pick-terra" type="button" data-element-key="terra" data-element-name="Tierra">Tierra</button>
+        </div>
       </div>
       <div class="result-actions">
         <button class="btn-ghost" id="copyBtn" type="button">Copiar el resultado</button>
@@ -628,7 +666,14 @@ function openFeedback(){
   document.getElementById("test").scrollIntoView({ behavior: "smooth" });
 }
 
-document.getElementById("giftBtn").addEventListener("click", openFeedback);
+/* Como en la última página del PDF: se toca el propio elemento y se abre
+   el mismo módulo de comentario, con ese elemento ya indicado. */
+Array.prototype.forEach.call(document.querySelectorAll(".element-pick"), function(btn){
+  btn.addEventListener("click", function(){
+    feedbackElement = { key: btn.getAttribute("data-element-key"), name: btn.getAttribute("data-element-name") };
+    openFeedback();
+  });
+});
 
 document.getElementById("feedbackBackBtn").addEventListener("click", function(){
   document.getElementById("feedbackView").classList.remove("show");
