@@ -103,12 +103,15 @@ h1 em{font-style:italic}
 .bar-track{height:14px;background:var(--surface2);border-radius:999px;overflow:hidden}
 .bar-fill{height:100%;border-radius:999px;width:0;transition:width .8s ease}
 .bar-row .pct{text-align:right;font-weight:700;color:var(--muted)}
-.result-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-bottom:28px}
-.result-grid .box{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:20px}
-.result-grid h4{margin:0 0 10px;font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-.result-grid ul{margin:0;padding-left:18px}
-.result-grid li{margin:5px 0}
-.result-grid p{margin:0}
+.pdf-profile{margin-bottom:28px}
+.pdf-profile-role{font-family:"Newsreader",Georgia,serif;font-size:clamp(1.6rem,4vw,2.1rem);font-weight:600;line-height:1.15;margin:0 0 8px}
+.pdf-profile-intro{font-size:1.08rem;max-width:44rem;margin:0 0 22px}
+.pdf-profile-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pdf-profile-grid .box{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:20px}
+.pdf-profile-grid h4{margin:0 0 10px;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.pdf-profile-grid ul{margin:0;padding-left:18px}
+.pdf-profile-grid li{margin:6px 0}
+.pdf-profile-grid p{margin:0}
 .opposite-note{background:var(--surface2);border-radius:16px;padding:20px 22px;margin:0 0 28px;max-width:760px}
 .opposite-note strong{display:block;margin-bottom:4px}
 .opposite-note p{margin:0;color:var(--muted)}
@@ -181,7 +184,7 @@ button.btn-gift{border:0;font:inherit}
   .hero{grid-template-columns:1fr;padding-top:36px;gap:10px}
   .wheel{width:min(300px,86vw);order:-1}
   .elements{grid-template-columns:1fr 1fr}
-  .profile-grid,.result-grid{grid-template-columns:1fr}
+  .profile-grid,.pdf-profile-grid{grid-template-columns:1fr}
   .options{grid-template-columns:1fr}
 }
 @media (max-width:480px){
@@ -263,10 +266,15 @@ button.btn-gift{border:0;font:inherit}
       <p class="result-temp" id="resultTemp"></p>
       <p class="result-desc" id="resultDesc"></p>
       <div class="bars" id="resultBars"></div>
-      <div class="result-grid">
-        <div class="box"><h4>Tus puntos fuertes</h4><ul id="resultStrengths"></ul></div>
-        <div class="box"><h4>Tu sombra</h4><p id="resultShadow"></p></div>
-        <div class="box"><h4>Qué te ayuda</h4><p id="resultHelp"></p></div>
+      <div class="pdf-profile">
+        <h3 class="pdf-profile-role" id="profileRole"></h3>
+        <p class="pdf-profile-intro" id="profileIntro"></p>
+        <div class="pdf-profile-grid">
+          <div class="box"><h4>Lo que necesitas</h4><p id="profileNeeds"></p></div>
+          <div class="box"><h4>Cómo sacar lo mejor de ti</h4><ul id="profileBest"></ul></div>
+          <div class="box"><h4>Cuando tienes un problema</h4><p id="profileProblem"></p></div>
+          <div class="box"><h4>Cuidado con</h4><p id="profileCare"></p></div>
+        </div>
       </div>
       <div class="opposite-note" id="oppositeNote"></div>
 
@@ -370,6 +378,49 @@ var ELEMENTS = {
     strengths: ["Calma incluso bajo presión", "Escucha profunda y sin juzgar", "Constancia y fiabilidad", "Capacidad de mediar y pacificar"],
     shadow: "Evita el conflicto y pospone: decir que no le cuesta, así que a veces acumula en silencio hasta desbordarse. Puede parecer pasivo incluso cuando no lo es.",
     help: "Pasos pequeños y concretos en lugar de grandes saltos, límites dichos con amabilidad pero dichos, y pedir ayuda antes de estar agotado."
+  }
+};
+/* Perfil exacto del PDF «Descubre tu elemento», para el elemento dominante */
+var PDF_PROFILE = {
+  fuoco: {
+    role: "El líder",
+    intro: "Directo, decidido y valiente. Vas a por tus metas y los demás tienden a seguirte.",
+    needs: "Retos, autonomía y sentir que lo que haces importa.",
+    best: ["Ponte metas concretas y con fecha: te dan dirección.",
+           "Descarga tu energía con deporte o proyectos exigentes.",
+           "Antes de decidir, escucha una opinión distinta a la tuya."],
+    problem: "Tu fuerza es actuar rápido. Antes de lanzarte, respira y piensa un segundo paso.",
+    care: "La impaciencia y querer imponer tu ritmo a los demás."
+  },
+  aria: {
+    role: "El comunicador",
+    intro: "Sociable, optimista y creativo. Das vida a cualquier lugar y conectas con facilidad.",
+    needs: "Gente, variedad, novedad y espacio para expresarte.",
+    best: ["Busca trabajos y planes donde puedas comunicar.",
+           "Una cosa a la vez: termina antes de empezar algo nuevo.",
+           "Usa listas cortas para no dispersarte."],
+    problem: "Hablarlo te ayuda. Elige bien a quién se lo cuentas y conviértelo en un plan.",
+    care: "La dispersión y prometer más de lo que puedes cumplir."
+  },
+  acqua: {
+    role: "El que cuida",
+    intro: "Tranquilo, empático y leal. Sabes escuchar y das paz a quien está a tu lado.",
+    needs: "Calma, respetar tu ritmo y sentirte acompañado.",
+    best: ["Busca un compañero para tus metas: juntos avanzas más.",
+           "Pasos pequeños y constantes en vez de grandes cambios.",
+           "Aprende a decir que no sin sentirte culpable."],
+    problem: "No lo dejes pasar demasiado. Dale su tiempo, pero ponle una fecha.",
+    care: "Evitar los conflictos y quedarte demasiado en tu zona de confort."
+  },
+  terra: {
+    role: "El analista",
+    intro: "Profundo, responsable y perfeccionista. Te gusta entender cómo funcionan las cosas.",
+    needs: "Orden, tiempo para pensar y entender el porqué.",
+    best: ["Antes de empezar algo, entiende por qué funciona.",
+           "Planifica, pero ponle un límite al análisis.",
+           "Celebra lo que ya has hecho, no solo lo que falta."],
+    problem: "Tu fuerza es anticiparte. Si le das muchas vueltas, escríbelo y elige un primer paso.",
+    care: "El perfeccionismo y quedarte atrapado en tus pensamientos."
   }
 };
 var OPPOSITE = { aria:"terra", terra:"aria", fuoco:"acqua", acqua:"fuoco" };
@@ -549,11 +600,10 @@ function showResult(){
     ? d.temp + " de forma neta: todas tus respuestas apuntan al mismo elemento."
     : d.temp + " dominante, con un fuerte componente " + s.name + " (" + s.temp.toLowerCase() + ")" +
       (tied ? " — los dos elementos están en equilibrio, casi a la par." : ".");
+  var pdf = PDF_PROFILE[dom];
   document.getElementById("resultDesc").textContent = pure
-    ? d.tagline + " En ti prevalece claramente el elemento " + d.name + ": " + d.short.charAt(0).toLowerCase() + d.short.slice(1) +
-      " Un perfil tan neto es raro: probablemente quien te conoce te reconoce enseguida en esta descripción."
-    : d.tagline + " En ti prevalece el elemento " + d.name + ": " + d.short.charAt(0).toLowerCase() + d.short.slice(1) +
-      " Pero no eres solo eso: el componente " + s.name + " te da " +
+    ? "Un perfil tan neto es raro: probablemente quien te conoce te reconoce enseguida en esta descripción."
+    : "En ti prevalece el elemento " + d.name + ", pero no eres solo eso: el componente " + s.name + " te da " +
       (second === "aria" ? "ligereza y ganas de conectar" :
        second === "fuoco" ? "dirección y capacidad de decidir" :
        second === "terra" ? "profundidad y necesidad de entender el porqué" :
@@ -572,11 +622,15 @@ function showResult(){
       row.querySelector(".bar-fill").style.width = pct[k] + "%";
     });
   });
-  document.getElementById("resultStrengths").innerHTML =
-    (pure ? d.strengths : d.strengths.slice(0,3).concat(s.strengths.slice(0,1)))
-      .map(function(x){ return "<li>"+x+"</li>"; }).join("");
-  document.getElementById("resultShadow").textContent = d.shadow;
-  document.getElementById("resultHelp").textContent = d.help;
+  var roleEl = document.getElementById("profileRole");
+  roleEl.textContent = d.name + " — " + pdf.role;
+  roleEl.style.color = d.color;
+  document.getElementById("profileIntro").textContent = pdf.intro;
+  document.getElementById("profileNeeds").textContent = pdf.needs;
+  document.getElementById("profileBest").innerHTML =
+    pdf.best.map(function(x){ return "<li>" + x + "</li>"; }).join("");
+  document.getElementById("profileProblem").textContent = pdf.problem;
+  document.getElementById("profileCare").textContent = pdf.care;
   var opp = OPPOSITE[dom];
   var oppNote = document.getElementById("oppositeNote");
   if (counts[opp] >= 3) {
@@ -592,7 +646,8 @@ function showResult(){
   lastResultText = (pure
     ? "Mi elemento es " + d.name + " puro (" + d.temp + "). "
     : "Mi elemento es " + d.name + " – " + s.name + " (" + d.temp + " – " + s.temp + "). ") +
-    ORDER.map(function(k){ return ELEMENTS[k].name + " " + pct[k] + "%"; }).join(", ") + ". " + d.tagline;
+    ORDER.map(function(k){ return ELEMENTS[k].name + " " + pct[k] + "%"; }).join(", ") + ". " +
+    d.name + " — " + pdf.role + ". " + pdf.intro;
   document.getElementById("quizView").style.display = "none";
   var rv = document.getElementById("resultView");
   rv.classList.add("show");
