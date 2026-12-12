@@ -112,8 +112,8 @@ h1 em{font-style:italic}
 .opposite-note{background:var(--surface2);border-radius:16px;padding:20px 22px;margin:0 0 28px;max-width:760px}
 .opposite-note strong{display:block;margin-bottom:4px}
 .opposite-note p{margin:0;color:var(--muted)}
-.result-cta{margin:8px 0 28px;max-width:760px}
-.follow-invite{text-align:center;margin:36px 0 30px}
+.result-cta{margin:8px 0 0;max-width:760px}
+.follow-invite{text-align:center;margin:48px 0 40px}
 .follow-invite::before{content:"";display:block;width:64px;height:3px;border-radius:999px;background:var(--accent);margin:0 auto 24px}
 .follow-invite p{font-family:"Newsreader",Georgia,serif;font-style:italic;font-size:clamp(1.4rem,3.4vw,1.85rem);line-height:1.3;margin:0 auto 10px;max-width:30rem}
 .follow-invite a{display:inline-block;font-size:clamp(1.15rem,3vw,1.4rem);font-weight:800;color:var(--accent);text-decoration:none;padding:6px 10px}
@@ -123,11 +123,11 @@ h1 em{font-style:italic}
 .pdf-end-title{font-family:"Newsreader",Georgia,serif;font-size:clamp(1.9rem,4.5vw,2.6rem);font-weight:600;line-height:1.12;margin:0 0 14px}
 .pdf-end-text{font-size:1.08rem;color:var(--muted);margin:0 auto 24px;max-width:36rem}
 .pdf-end-text strong{color:var(--ink)}
-.pdf-end-recognise{font-family:"Newsreader",Georgia,serif;font-size:clamp(1.35rem,3vw,1.7rem);font-weight:600;line-height:1.25;margin:34px 0 8px;text-align:center}
-.pdf-end-touch{color:var(--muted);font-weight:600;margin:0 0 14px;text-align:center}
-.element-picks{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:640px;margin:0 auto}
-.element-pick{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;
-  border-radius:999px;padding:13px 16px;font-weight:800;font-size:1rem;line-height:1.2;
+.pdf-end-recognise{font-family:"Newsreader",Georgia,serif;font-size:clamp(1.35rem,3vw,1.7rem);font-weight:600;line-height:1.25;margin:52px 0 10px;text-align:center}
+.pdf-end-touch{color:var(--muted);font-weight:600;margin:0 0 18px;text-align:center}
+.element-picks{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:520px;margin:0 auto}
+.element-pick{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;
+  border-radius:999px;padding:9px 12px;font-weight:800;font-size:.92rem;line-height:1.2;
   border:1.5px solid currentColor;background:var(--surface)}
 .element-pick:hover{filter:brightness(.98)}
 .element-pick:focus-visible{outline:3px solid currentColor;outline-offset:3px}
@@ -141,9 +141,9 @@ h1 em{font-style:italic}
   padding:14px 28px;font-weight:700;font-size:1.02rem;line-height:1.3;text-align:center;text-decoration:none}
 .btn-book:hover{background:var(--surface2)}
 .btn-book:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-.btn-gift{display:inline-flex;align-items:center;justify-content:center;min-height:52px;max-width:100%;
-  background:var(--accent);color:var(--accent-ink);border-radius:999px;padding:15px 30px;
-  font-weight:800;font-size:1.05rem;line-height:1.3;text-align:center;text-decoration:none}
+.btn-gift{display:inline-flex;align-items:center;justify-content:center;min-height:56px;max-width:100%;
+  background:var(--accent);color:var(--accent-ink);border-radius:999px;padding:16px 38px;
+  font-weight:800;font-size:1.1rem;line-height:1.3;text-align:center;text-decoration:none}
 .btn-gift:hover{filter:brightness(1.08)}
 .btn-gift:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 button.btn-gift{border:0;font:inherit}
@@ -164,8 +164,13 @@ button.btn-gift{border:0;font:inherit}
 .thanks p{font-size:1.08rem;max-width:42rem;margin:0 0 20px}
 .gift-code{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:0 0 24px}
 .gift-code .code{font-size:clamp(1.6rem,5vw,2.2rem);font-weight:800;letter-spacing:.08em;border:2px dashed var(--accent);border-radius:16px;padding:12px 26px;color:var(--accent);background:var(--surface2)}
-.result-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-.copy-feedback{color:var(--accent);font-weight:600;font-size:.92rem}
+.result-actions{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;justify-content:center;
+  max-width:760px;margin-top:52px;padding-top:18px;border-top:1px solid var(--line);text-align:center}
+.btn-quiet{background:none;border:0;color:var(--muted);font-size:.85rem;font-weight:600;
+  min-height:36px;padding:6px 4px;text-decoration:underline;text-underline-offset:3px}
+.btn-quiet:hover{color:var(--ink)}
+.btn-quiet:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.copy-feedback{color:var(--accent);font-weight:600;font-size:.85rem;flex-basis:100%}
 .closing{margin-top:56px;max-width:44rem}
 .closing p{color:var(--muted);font-size:1.05rem}
 .closing .quote{font-family:"Newsreader",Georgia,serif;font-style:italic;font-size:1.5rem;color:var(--ink);line-height:1.35}
@@ -282,8 +287,8 @@ button.btn-gift{border:0;font:inherit}
         </div>
       </div>
       <div class="result-actions">
-        <button class="btn-ghost" id="copyBtn" type="button">Copiar el resultado</button>
-        <button class="btn-ghost" id="retakeBtn" type="button">Repetir el test</button>
+        <button class="btn-quiet" id="copyBtn" type="button">Copiar el resultado</button>
+        <button class="btn-quiet" id="retakeBtn" type="button">Repetir el test</button>
         <span class="copy-feedback" id="copyFeedback" role="status"></span>
       </div>
     </div>
