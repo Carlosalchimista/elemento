@@ -1,4 +1,3 @@
-<!-- Versione fatta da Rino per Carlos: test interattivo elemento + modulo commenti Tally -->
 <!doctype html>
 <html lang="es">
 <head>
@@ -113,7 +112,22 @@ h1 em{font-style:italic}
 .opposite-note{background:var(--surface2);border-radius:16px;padding:20px 22px;margin:0 0 28px;max-width:760px}
 .opposite-note strong{display:block;margin-bottom:4px}
 .opposite-note p{margin:0;color:var(--muted)}
-.gift-cta{margin:0 0 22px}
+.next-steps{margin:8px 0 28px;padding-top:30px;border-top:1px solid var(--line)}
+.next-steps h3{font-family:"Newsreader",Georgia,serif;font-size:clamp(1.6rem,4vw,2.1rem);font-weight:600;line-height:1.15;margin:0 0 8px}
+.next-steps-intro{color:var(--muted);max-width:40rem;margin:0 0 24px}
+.step{display:grid;grid-template-columns:44px 1fr;gap:16px;padding:20px 0;border-top:1px solid var(--line)}
+.step:last-of-type{border-bottom:1px solid var(--line)}
+.step-num{width:38px;height:38px;border-radius:50%;background:var(--surface2);color:var(--accent);
+  display:grid;place-items:center;font-weight:800;font-size:1rem}
+.step h4{margin:6px 0 6px;font-size:1.12rem}
+.step p{color:var(--muted);margin:0 0 16px;max-width:38rem}
+.step p strong{color:var(--ink)}
+.btn-book{display:inline-flex;align-items:center;justify-content:center;min-height:52px;max-width:100%;
+  background:transparent;color:var(--ink);border:1.5px solid var(--accent);border-radius:999px;
+  padding:14px 28px;font-weight:700;font-size:1.02rem;line-height:1.3;text-align:center;text-decoration:none}
+.btn-book:hover{background:var(--surface2)}
+.btn-book:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.gift-cta{margin:0}
 .btn-gift{display:inline-flex;align-items:center;justify-content:center;min-height:52px;max-width:100%;
   background:var(--accent);color:var(--accent-ink);border-radius:999px;padding:15px 30px;
   font-weight:800;font-size:1.05rem;line-height:1.3;text-align:center;text-decoration:none}
@@ -234,9 +248,33 @@ button.btn-gift{border:0;font:inherit}
         <div class="box"><h4>Qué te ayuda</h4><p id="resultHelp"></p></div>
       </div>
       <div class="opposite-note" id="oppositeNote"></div>
-      <p class="gift-cta">
-        <button class="btn-gift" id="giftBtn" type="button">¿Te reconoces? Cuéntamelo y te espera un regalo 🎁</button>
-      </p>
+
+      <!-- La misma salida que cierra el PDF «Descubre tu elemento»:
+           primero el comentario con el regalo, después el libro. -->
+      <div class="next-steps">
+        <h3>Y ahora que sabes tu elemento, ¿qué haces?</h3>
+        <p class="next-steps-intro">Conocer tu elemento es el primer paso. Esto es lo que sigue:</p>
+
+        <div class="step">
+          <span class="step-num" aria-hidden="true">1</span>
+          <div>
+            <h4>Déjame un comentario y te espera un regalito</h4>
+            <p>Cuéntame si te reconoces en tu resultado: son cuatro preguntas cortas. Al enviar, te espera un <strong>20% de descuento</strong> en el libro, sea cual sea tu respuesta.</p>
+            <p class="gift-cta">
+              <button class="btn-gift" id="giftBtn" type="button">¿Te reconoces? Cuéntamelo y te espera un regalo 🎁</button>
+            </p>
+          </div>
+        </div>
+
+        <div class="step">
+          <span class="step-num" aria-hidden="true">2</span>
+          <div>
+            <h4>Descubre el libro «El Código de tu Naturaleza»</h4>
+            <p>Ahí está todo lo que el test solo insinúa: cómo funciona tu elemento, cómo se combina con los demás y cómo usarlo para estar bien contigo y con las personas que te rodean. Con el código de tu comentario, te sale con un 20% menos.</p>
+            <a class="btn-book" href="https://carlosvaldivia.com/libro" target="_blank" rel="noopener noreferrer">Haz clic aquí y mira el libro</a>
+          </div>
+        </div>
+      </div>
       <div class="result-actions">
         <button class="btn-ghost" id="copyBtn" type="button">Copiar el resultado</button>
         <button class="btn-ghost" id="retakeBtn" type="button">Repetir el test</button>
@@ -247,7 +285,7 @@ button.btn-gift{border:0;font:inherit}
     <div class="feedback" id="feedbackView" aria-live="polite">
       <p class="kicker">Cuéntame cómo te ha ido</p>
       <h2>¿Te reconoces en tu elemento?</h2>
-      <p class="feedback-intro">Cuatro preguntas cortas: si te reconoces, qué parte te ha descrito mejor, tu nombre o inicial y si puedo publicar tu respuesta como testimonio. Tu elemento ya viene indicado, no tienes que elegirlo. Al enviar te espera un regalo.</p>
+      <p class="feedback-intro">Cuatro preguntas cortas: si te reconoces, qué te ha sorprendido, tu nombre o inicial y si puedo publicar tu respuesta como testimonio. Tu elemento ya viene indicado, no tienes que elegirlo. Al enviar te espera un regalo.</p>
       <p class="element-chip"><span class="dot" id="elementDot"></span><span id="elementChipText">Tu elemento</span></p>
       <div class="tally-frame">
         <iframe id="tallyFrame" title="Cuéntame cómo te ha ido" loading="lazy" width="100%" height="560"></iframe>
