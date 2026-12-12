@@ -113,7 +113,11 @@ h1 em{font-style:italic}
 .opposite-note strong{display:block;margin-bottom:4px}
 .opposite-note p{margin:0;color:var(--muted)}
 .result-cta{margin:8px 0 0;max-width:760px}
-.follow-invite{text-align:center;margin:48px 0 40px}
+.result-bridge{text-align:center;margin:48px 0 40px}
+.bridge-lead{font-family:"Newsreader",Georgia,serif;font-size:clamp(1.7rem,4vw,2.2rem);font-weight:600;line-height:1.15;margin:0 0 14px}
+.result-bridge p:not(.bridge-lead){color:var(--muted);font-size:1.08rem;line-height:1.6;margin:0 auto;max-width:36rem}
+.result-bridge strong{color:var(--ink)}
+.follow-invite{text-align:center;max-width:760px;margin:56px 0 8px}
 .follow-invite::before{content:"";display:block;width:64px;height:3px;border-radius:999px;background:var(--accent);margin:0 auto 24px}
 .follow-invite p{font-family:"Newsreader",Georgia,serif;font-style:italic;font-size:clamp(1.4rem,3.4vw,1.85rem);line-height:1.3;margin:0 auto 10px;max-width:30rem}
 .follow-invite a{display:inline-block;font-size:clamp(1.15rem,3vw,1.4rem);font-weight:800;color:var(--accent);text-decoration:none;padding:6px 10px}
@@ -173,7 +177,6 @@ button.btn-gift{border:0;font:inherit}
 .copy-feedback{color:var(--accent);font-weight:600;font-size:.85rem;flex-basis:100%}
 .closing{margin-top:56px;max-width:44rem}
 .closing p{color:var(--muted);font-size:1.05rem}
-.closing .quote{font-family:"Newsreader",Georgia,serif;font-style:italic;font-size:1.5rem;color:var(--ink);line-height:1.35}
 @media (max-width:820px){
   .hero{grid-template-columns:1fr;padding-top:36px;gap:10px}
   .wheel{width:min(300px,86vw);order:-1}
@@ -268,9 +271,9 @@ button.btn-gift{border:0;font:inherit}
       <div class="opposite-note" id="oppositeNote"></div>
 
       <div class="result-cta">
-        <div class="follow-invite">
-          <p>Sígueme si quieres entender por qué eres como eres</p>
-          <a href="https://www.instagram.com/conexioninconsciente/" target="_blank" rel="noopener noreferrer">@conexioninconsciente</a>
+        <div class="result-bridge">
+          <p class="bridge-lead">Conocerte es el paso para cambiar.</p>
+          <p>Ahora sabes cuál es tu idioma, qué ambientes te dan energía y cuáles te la quitan. Si algo no te funciona, recuerda: <strong>no es que estés roto, es que hablas otro lenguaje.</strong></p>
         </div>
         <div class="book-box">
           <h3 class="pdf-end-title">Ya sabes tu elemento. ¿Y ahora qué?</h3>
@@ -290,6 +293,10 @@ button.btn-gift{border:0;font:inherit}
         <button class="btn-quiet" id="copyBtn" type="button">Copiar el resultado</button>
         <button class="btn-quiet" id="retakeBtn" type="button">Repetir el test</button>
         <span class="copy-feedback" id="copyFeedback" role="status"></span>
+      </div>
+      <div class="follow-invite">
+        <p>Sígueme si quieres entender por qué eres como eres</p>
+        <a href="https://www.instagram.com/conexioninconsciente/" target="_blank" rel="noopener noreferrer">@conexioninconsciente</a>
       </div>
     </div>
 
@@ -325,7 +332,6 @@ button.btn-gift{border:0;font:inherit}
   </section>
 
   <section class="closing">
-    <p class="quote">«Conocerte es el primer paso para estar bien.»</p>
     <p>Este test es una brújula, no una sentencia. Si te reconoces en el resultado, úsalo para entender cómo funcionas tú y cómo funcionan las personas que te rodean: quien es distinto de ti no está equivocado, solo tiene otro elemento dominante. Si no te reconoces, eso también es información: repítelo respondiendo por instinto, sin pensarlo demasiado.</p>
   </section>
 
