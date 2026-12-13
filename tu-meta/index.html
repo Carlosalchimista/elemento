@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>Tu META en 3 pasos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#061426; --bg2:#081c36; --card:#0d2447; --card2:#102c56;
+    --ink:#f2f6ff; --muted:#a9bcd8; --gold:#ffcf3f; --gold2:#f5b301;
+    --orange:#ff7a1a; --line:rgba(255,207,63,.22);
+    --s:#ff7a1a; --m:#ffa94d; --a:#ffd43b; --r:#4dabf7; --t:#9775fa;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:
+      radial-gradient(900px 520px at 85% -10%, rgba(255,122,26,.16), transparent 60%),
+      radial-gradient(800px 600px at -10% 30%, rgba(77,171,247,.12), transparent 60%),
+      linear-gradient(180deg,var(--bg2),var(--bg) 340px);
+    color:var(--ink); font-family:"Manrope",system-ui,sans-serif;
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+    -webkit-font-smoothing:antialiased;
+  }
+  button,input,textarea{font:inherit}
+  button{min-height:48px; cursor:pointer}
+  .wrap{max-width:760px;margin:0 auto;padding:20px 18px 56px}
+  /* long scrolling page */
+  .section{padding:34px 0 10px;scroll-margin-top:16px}
+  .section + .section{border-top:1px solid rgba(255,255,255,.08);margin-top:26px}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  .kicker{font-family:"Archivo",sans-serif;font-weight:800;letter-spacing:.18em;text-transform:uppercase;font-size:.8rem;color:var(--gold);margin:0 0 10px}
+  h1,h2{font-family:"Archivo",sans-serif;line-height:1.05;margin:0}
+  h1{font-size:clamp(2.6rem,9vw,4.4rem);font-weight:900}
+  h1 .gold{color:var(--gold)}
+  h2{font-size:clamp(1.7rem,6vw,2.5rem);font-weight:800}
+  .lead{font-size:1.13rem;line-height:1.65;color:#dbe7fa}
+  .muted{color:var(--muted);line-height:1.65}
+  .card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid rgba(255,255,255,.08);border-radius:22px;padding:22px;margin:16px 0}
+  .card h3{font-family:"Archivo",sans-serif;margin:0 0 8px;font-size:1.15rem}
+  .card p{margin:0;line-height:1.65;color:#dbe7fa}
+  .num{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--gold);color:#1a1400;font-family:"Archivo",sans-serif;font-weight:900;font-size:1.05rem;flex:0 0 auto}
+  .row{display:flex;gap:16px;align-items:flex-start}
+  .highlight{border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,207,63,.13),rgba(255,207,63,.05));border-radius:22px;padding:22px;margin:20px 0}
+  .highlight p{margin:0;font-size:1.12rem;line-height:1.6;font-weight:600}
+  /* cover */
+  .cover{text-align:left;padding-top:18px;border-top:0!important;margin-top:0!important}
+  .target{display:block;margin:6px 0 4px auto;width:min(300px,72vw);height:auto}
+  .subtitle{font-size:clamp(1.15rem,4.5vw,1.45rem);line-height:1.5;color:#dbe7fa;margin:18px 0 6px;font-weight:600}
+  .author{color:var(--muted);font-weight:700;margin-top:22px}
+  .author b{color:var(--ink)}
+  /* buttons */
+  .nav{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+  .btn{border:0;border-radius:16px;padding:14px 24px;font-weight:800;font-size:1.02rem;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+  .btn-primary{background:linear-gradient(180deg,var(--gold),var(--gold2));color:#1a1400;flex:1;min-width:200px;box-shadow:0 10px 26px rgba(245,179,1,.28)}
+  .btn-ghost{background:transparent;color:var(--muted);border:1px solid rgba(255,255,255,.22)}
+  .btn-small{padding:10px 18px;min-height:44px;font-size:.95rem}
+  .btn:focus-visible,input:focus-visible,textarea:focus-visible,.choice:focus-visible{outline:3px solid var(--r);outline-offset:2px}
+  /* fields */
+  label.field{display:block;margin:14px 0}
+  label.field span{display:block;font-weight:700;margin-bottom:7px;line-height:1.45}
+  label.field span small{display:block;color:var(--muted);font-weight:600;margin-top:2px}
+  label.field span small.ex{color:#e6d49a;font-style:italic;margin-top:4px}
+  input[type="text"],textarea{
+    width:100%;background:rgba(3,12,26,.55);border:1px solid rgba(255,255,255,.20);
+    border-radius:14px;color:var(--ink);padding:14px 16px;font-size:1.05rem;min-height:52px;
+  }
+  textarea{min-height:84px;resize:vertical;line-height:1.55}
+  input::placeholder,textarea::placeholder{color:#7288a8}
+  .desire{display:flex;align-items:center;gap:12px;margin:10px 0}
+  .desire .n{font-family:"Archivo",sans-serif;font-weight:800;color:var(--gold);width:28px;text-align:right;flex:0 0 auto}
+  .counter{font-weight:800;color:var(--gold)}
+  .hint{min-height:1.5em;color:#ffb59a;font-weight:700;margin:10px 0 0}
+  /* choices */
+  .choice{display:flex;gap:14px;align-items:center;width:100%;text-align:left;background:var(--card);color:var(--ink);
+    border:2px solid rgba(255,255,255,.12);border-radius:18px;padding:16px 18px;margin:10px 0;font-size:1.08rem;font-weight:700;line-height:1.45}
+  .choice .dot{width:26px;height:26px;border-radius:50%;border:3px solid var(--muted);flex:0 0 auto;display:grid;place-items:center}
+  .choice[aria-checked="true"]{border-color:var(--gold);background:linear-gradient(180deg,rgba(255,207,63,.16),rgba(255,207,63,.06))}
+  .choice[aria-checked="true"] .dot{border-color:var(--gold);background:var(--gold)}
+  .choice[aria-checked="true"] .dot::after{content:"";width:10px;height:10px;border-radius:50%;background:#1a1400}
+  .main-box{border:2px dashed var(--line);border-radius:22px;padding:22px;margin:22px 0;text-align:center}
+  .main-box .label{font-family:"Archivo",sans-serif;letter-spacing:.14em;text-transform:uppercase;font-size:.8rem;color:var(--gold);font-weight:800}
+  .main-box .value{font-size:1.35rem;font-weight:800;line-height:1.45;margin-top:8px}
+  .main-box .value.empty{color:var(--muted);font-weight:600;font-size:1.05rem}
+  /* SMART */
+  .smart{display:flex;gap:18px}
+  .letter{font-family:"Archivo",sans-serif;font-weight:900;font-size:2.2rem;line-height:1;width:56px;height:56px;border-radius:16px;display:grid;place-items:center;color:#14100a;flex:0 0 auto}
+  .smart .q{margin-top:10px;font-weight:800;color:var(--ink)}
+  /* example / quote */
+  .example .label{font-family:"Archivo",sans-serif;letter-spacing:.14em;text-transform:uppercase;font-size:.78rem;color:var(--gold);font-weight:800;margin-bottom:8px}
+  .example .big{font-size:1.25rem;font-weight:800;line-height:1.5}
+  blockquote{margin:24px 0;padding:4px 0 4px 20px;border-left:4px solid var(--orange);font-size:1.2rem;line-height:1.6;font-weight:700}
+  /* bonus */
+  .duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+  @media(max-width:560px){.duo{grid-template-columns:1fr}}
+  .duo .card{margin:0}
+  .duo .icon{font-size:1.9rem;line-height:1;margin-bottom:10px}
+  /* summary */
+  .summary .item{padding:16px 0;border-bottom:1px solid rgba(255,255,255,.10)}
+  .summary .item:last-child{border-bottom:0}
+  .summary .label{font-family:"Archivo",sans-serif;letter-spacing:.13em;text-transform:uppercase;font-size:.76rem;color:var(--gold);font-weight:800}
+  .summary .value{font-size:1.18rem;font-weight:700;line-height:1.55;margin-top:5px;white-space:pre-wrap;word-break:break-word}
+  .summary .value.empty{color:var(--muted);font-weight:600}
+  .copied{color:#8ce99a;font-weight:800;min-height:1.5em;margin-top:12px}
+  .follow{text-align:center;color:var(--muted);line-height:1.7;margin-top:34px;font-weight:600}
+  .follow b{color:var(--gold)}
+  .center{text-align:center}
+  .big-cta{width:100%;font-size:1.2rem;padding:18px 24px;border-radius:18px}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <!-- 1 · Portada -->
+  <section class="section cover" id="inicio">
+    <svg class="target" viewBox="0 0 320 220" role="img" aria-label="Una flecha naranja dando en el centro de una diana amarilla">
+      <circle cx="215" cy="115" r="92" fill="none" stroke="#ffcf3f" stroke-width="14" opacity=".28"/>
+      <circle cx="215" cy="115" r="62" fill="none" stroke="#ffcf3f" stroke-width="14" opacity=".55"/>
+      <circle cx="215" cy="115" r="34" fill="none" stroke="#ffcf3f" stroke-width="14"/>
+      <circle cx="215" cy="115" r="11" fill="#ffcf3f"/>
+      <line x1="28" y1="38" x2="205" y2="108" stroke="#ff7a1a" stroke-width="11" stroke-linecap="round"/>
+      <path d="M205 108 L176 104 L190 82 Z" fill="#ff7a1a"/>
+      <path d="M28 38 L8 16 L44 14 Z M28 38 L10 62 L44 60 Z" fill="#ff7a1a"/>
+    </svg>
+    <p class="kicker">Guía gratuita</p>
+    <h1>Tu <span class="gold">META</span><br>en 3 pasos</h1>
+    <p class="subtitle">«Del deseo que llevas dentro a un plan que sí puedes cumplir»</p>
+    <p class="author"><b>Carlos Valdivia</b> · @conexioninconsciente</p>
+    <div class="nav"><a class="btn btn-primary" href="#porque">Empezar ↓</a></div>
+  </section>
+
+  <!-- 2 · Antes de empezar -->
+  <section class="section" id="porque">
+    <p class="kicker">Antes de empezar</p>
+    <h2>Por qué funciona</h2>
+    <div class="card"><div class="row"><span class="num">1</span><div>
+      <h3>Funcionamos con objetivos.</h3>
+      <p>El cerebro está hecho para ir hacia algo. Cuando tiene una meta clara, ordena la atención y la energía en esa dirección; cuando no la tiene, se dispersa entre mil cosas.</p>
+    </div></div></div>
+    <div class="card"><div class="row"><span class="num">2</span><div>
+      <h3>El cambio asusta menos cuando hay dirección.</h3>
+      <p>Lo que más miedo da no es el esfuerzo, sino la incertidumbre. Saber hacia dónde vas y cuál es el siguiente paso convierte un salto al vacío en un camino.</p>
+    </div></div></div>
+    <div class="card"><div class="row"><span class="num">3</span><div>
+      <h3>Un método evita depender de la motivación.</h3>
+      <p>La motivación sube y baja. Un método te dice qué hacer incluso los días que no tienes ganas. Existen muchos; el más conocido y usado es el método SMART.</p>
+    </div></div></div>
+    <div class="highlight"><p>Pero un método solo funciona si apuntas al deseo correcto. Por eso empezamos por ahí.</p></div>
+  </section>
+
+  <!-- 3 · Paso 1: escribir -->
+  <section class="section" id="paso1">
+    <p class="kicker">Paso 1</p>
+    <h2>Encuentra tu deseo principal</h2>
+    <p class="lead">Escribe 10 cosas que deseas en tu vida, sin juzgarlas: grandes o pequeñas, prácticas o soñadas. No pienses si son posibles; solo escríbelas.</p>
+    <p class="muted">Escritos: <span class="counter" id="desireCount">0 / 10</span></p>
+    <div id="desires"></div>
+  </section>
+
+  <!-- 4 · Paso 1: elegir -->
+  <section class="section" id="elegir">
+    <p class="kicker">Paso 1</p>
+    <h2>¿Cuál cambiaría más tu vida?</h2>
+    <p class="lead">Ahora léelas despacio y hazte esta pregunta: <strong>«Si mañana mismo se hiciera realidad solo una, ¿cuál cambiaría más mi vida?»</strong></p>
+    <p class="muted">Ese es tu deseo principal. Los demás no desaparecen: muchos se mueven solos cuando avanza el principal. Tócalo para marcarlo.</p>
+    <div id="choices" role="radiogroup" aria-label="Elige tu deseo principal"></div>
+    <div class="main-box">
+      <div class="label">Mi deseo principal es…</div>
+      <div class="value empty" id="mainDesireBox">Toca uno de tus deseos de arriba: es tu punto de partida.</div>
+    </div>
+  </section>
+
+  <!-- 5 · Paso 2: SMART -->
+  <section class="section" id="paso2">
+    <p class="kicker">Paso 2</p>
+    <h2>Convierte el deseo en meta con el método SMART</h2>
+    <p class="lead">Un deseo dice qué quieres. Una meta dice qué, cuánto y cuándo. SMART son las iniciales de cinco preguntas que hacen ese trabajo:</p>
+
+    <div class="card smart"><span class="letter" style="background:var(--s)">S</span><div>
+      <h3>Específica</h3>
+      <p>Di exactamente qué quieres conseguir. Cuanto más concreta, más fácil saber por dónde empezar.</p>
+      <p class="q">Ejemplo: «Caminar 30 minutos».</p>
+    </div></div>
+
+    <div class="card smart"><span class="letter" style="background:var(--m)">M</span><div>
+      <h3>Medible</h3>
+      <p>Elige un número o una señal que te diga si avanzas. Ver el progreso mantiene la motivación.</p>
+      <p class="q">Ejemplo: «4 días por semana; cada día cumplido es mi señal de avance».</p>
+    </div></div>
+
+    <div class="card smart"><span class="letter" style="background:var(--a)">A</span><div>
+      <h3>Alcanzable</h3>
+      <p>Que sea un reto, pero posible con tu tiempo y tu energía de hoy. Una meta imposible desanima.</p>
+      <p class="q">Ejemplo: «30 minutos caben en mi tiempo y mi energía de hoy».</p>
+    </div></div>
+
+    <div class="card smart"><span class="letter" style="background:var(--r)">R</span><div>
+      <h3>Relevante</h3>
+      <p>Tiene que importarte de verdad. Si nace de tu deseo principal, esta parte ya está cubierta.</p>
+      <p class="q">Ejemplo: «Para tener más energía en el día a día».</p>
+    </div></div>
+
+    <div class="card smart"><span class="letter" style="background:var(--t)">T</span><div>
+      <h3>Tiempo definido</h3>
+      <p>Ponle una fecha. Sin fecha, siempre habrá un «mañana» para empezar.</p>
+      <p class="q">Ejemplo: «Durante las próximas 8 semanas, con fecha de fin».</p>
+    </div></div>
+
+  </section>
+
+  <!-- 6 · Ejemplo -->
+  <section class="section" id="ejemplo">
+    <p class="kicker">Un ejemplo</p>
+    <h2>Del deseo a la meta</h2>
+    <div class="card example">
+      <div class="label">Deseo principal</div>
+      <div class="big">«Quiero sentirme con energía y en forma.»</div>
+    </div>
+    <div class="card example" style="border-color:var(--line)">
+      <div class="label">Meta SMART</div>
+      <div class="big">«Caminar 30 minutos, 4 días por semana, durante las próximas 8 semanas, para tener más energía en el día a día.»</div>
+    </div>
+    <blockquote>«Una meta sin fecha es solo un deseo. Cada pequeño acto es un voto por la persona que quieres ser.»</blockquote>
+  </section>
+
+  <!-- 7 · Paso 3 -->
+  <section class="section" id="paso3">
+    <p class="kicker">Paso 3</p>
+    <h2>Ahora te toca a ti</h2>
+    <p class="lead">Parte de tu deseo principal y responde con calma, aquí mismo.</p>
+    <div class="main-box">
+      <div class="label">Mi deseo principal es…</div>
+      <div class="value empty" id="mainDesireEcho">Toca tu deseo principal en el Paso 1 y aparecerá aquí.</div>
+    </div>
+
+    <label class="field"><span><b style="color:var(--s)">S · Específica</b><small>¿Qué quiero lograr, en una frase clara?</small><small class="ex">Ejemplo: «Ahorrar para un viaje».</small></span>
+      <input type="text" id="fS" autocomplete="off"></label>
+    <label class="field"><span><b style="color:var(--m)">M · Medible</b><small>¿Cómo sabré que lo estoy consiguiendo?</small><small class="ex">Ejemplo: «20 euros cada semana; lo anoto y veo cómo crece».</small></span>
+      <input type="text" id="fM" autocomplete="off"></label>
+    <label class="field"><span><b style="color:var(--a)">A · Alcanzable</b><small>¿Puedo hacerlo con lo que tengo ahora?</small><small class="ex">Ejemplo: «Sale de un gasto pequeño que dejo, sin apretarme».</small></span>
+      <input type="text" id="fA" autocomplete="off"></label>
+    <label class="field"><span><b style="color:var(--r)">R · Relevante</b><small>¿Por qué es importante para mí?</small><small class="ex">Ejemplo: «Quiero viajar sin deuda».</small></span>
+      <input type="text" id="fR" autocomplete="off"></label>
+    <label class="field"><span><b style="color:var(--t)">T · Tiempo definido</b><small>¿Para cuándo lo quiero conseguir?</small><small class="ex">Ejemplo: «Durante 3 meses, hasta la fecha del viaje».</small></span>
+      <input type="text" id="fT" autocomplete="off"></label>
+
+  </section>
+
+  <!-- 8 · Bonus -->
+  <section class="section" id="bonus">
+    <p class="kicker">Bonus</p>
+    <h2>La meta y la identidad</h2>
+    <div class="duo">
+      <div class="card"><div class="icon" aria-hidden="true">➶</div>
+        <p><strong>La meta es la flecha:</strong> marca hacia dónde vas.</p></div>
+      <div class="card"><div class="icon" aria-hidden="true">◎</div>
+        <p><strong>La identidad es el círculo:</strong> quién eres mientras caminas.</p></div>
+    </div>
+    <p class="lead">Las metas que se cumplen suelen ir unidas a una nueva forma de verte.</p>
+
+    <div class="highlight">
+      <label class="field" style="margin:0"><span>Soy…<small>No es lo que haces, es quién eres, en quién te estás convirtiendo. Ejemplos: «Soy una persona constante», «Soy una persona disciplinada con el dinero».</small></span>
+        <input type="text" id="fIdentity" autocomplete="off" value="Soy ">
+      </label>
+    </div>
+    <p class="lead"><strong>Pregunta clave:</strong> cuando tengas que decidir algo, pregúntate «¿qué haría esta persona?» y hazlo.</p>
+
+    <div class="highlight">
+      <label class="field" style="margin:0"><span>Mi primer paso, en las próximas 48 horas<small>Algo pequeño, concreto y que puedas hacer ya.</small></span>
+        <input type="text" id="fStep" autocomplete="off">
+      </label>
+    </div>
+  </section>
+
+  <!-- 9 · Resumen + cierre -->
+  <section class="section" id="resumen">
+    <p class="kicker">Tu meta</p>
+    <h2>Esto es lo tuyo</h2>
+    <div class="card summary">
+      <div class="item"><div class="label">Mi deseo principal</div><div class="value" id="sumDesire">—</div></div>
+      <div class="item"><div class="label" style="color:var(--s)">S · Específica</div><div class="value" id="sumS">—</div></div>
+      <div class="item"><div class="label" style="color:var(--m)">M · Medible</div><div class="value" id="sumM">—</div></div>
+      <div class="item"><div class="label" style="color:var(--a)">A · Alcanzable</div><div class="value" id="sumA">—</div></div>
+      <div class="item"><div class="label" style="color:var(--r)">R · Relevante</div><div class="value" id="sumR">—</div></div>
+      <div class="item"><div class="label" style="color:var(--t)">T · Tiempo definido</div><div class="value" id="sumT">—</div></div>
+      <div class="item"><div class="label">Mi identidad</div><div class="value" id="sumIdentity">—</div></div>
+      <div class="item"><div class="label">Mi primer paso, en las próximas 48 horas</div><div class="value" id="sumStep">—</div></div>
+    </div>
+    <div class="nav">
+      <button class="btn btn-primary" id="copyBtn">Copiar mi meta</button>
+      <button class="btn btn-ghost btn-small" id="repeatBtn">Repetir</button>
+    </div>
+    <p class="copied" id="copiedMsg" role="status"></p>
+
+    <p class="kicker" style="margin-top:44px">Y ahora, ¿qué?</p>
+    <h2>Cada persona camina hacia su meta a su manera</h2>
+    <p class="lead">Ya sabes cuál es tu meta. Pero cada persona la persigue a su manera: hay quien necesita retos, compañía, calma o entender el porqué. Son cuatro formas, una por cada elemento. ¿Quieres saber cuál es la tuya? Haz el test gratis:</p>
+    <div class="nav">
+      <a class="btn btn-primary big-cta" href="https://drive.google.com/file/d/1FKIErY1AaF6VKXMiriUm0d_vrwCgElEe/view?usp=drive_link" target="_blank" rel="noopener">Descubre tu elemento</a>
+    </div>
+    <p class="follow">Sígueme si quieres entender por qué eres como eres<br><b>@conexioninconsciente</b></p>
+  </section>
+</main>
+
+<script>
+(function(){
+  var mainDesire = '';
+  var mainIndex = -1;
+
+  /* Paso 1: 10 deseos */
+  var desiresBox = document.getElementById('desires');
+  var desireInputs = [];
+  for (var i = 0; i < 10; i++){
+    var row = document.createElement('div');
+    row.className = 'desire';
+    var n = document.createElement('span');
+    n.className = 'n'; n.textContent = (i + 1) + '.';
+    var input = document.createElement('input');
+    input.type = 'text'; input.autocomplete = 'off';
+    input.setAttribute('aria-label', 'Deseo ' + (i + 1));
+    input.addEventListener('input', onDesiresChange);
+    row.appendChild(n); row.appendChild(input);
+    desiresBox.appendChild(row);
+    desireInputs.push(input);
+  }
+  function writtenDesires(){
+    var out = [];
+    desireInputs.forEach(function(d, idx){
+      var v = d.value.trim();
+      if (v.length > 0) out.push({index: idx, text: v});
+    });
+    return out;
+  }
+  function onDesiresChange(){
+    document.getElementById('desireCount').textContent = writtenDesires().length + ' / 10';
+    if (mainIndex >= 0){
+      mainDesire = desireInputs[mainIndex].value.trim();
+      if (!mainDesire) mainIndex = -1;
+    }
+    buildChoices();
+    refreshMainDesire();
+  }
+
+  /* Paso 1: elegir el principal tocándolo (aparecen al escribir) */
+  var choicesBox = document.getElementById('choices');
+  function buildChoices(){
+    choicesBox.innerHTML = '';
+    var list = writtenDesires();
+    if (list.length === 0){
+      var p = document.createElement('p');
+      p.className = 'muted';
+      p.textContent = 'Escribe tus deseos arriba y aparecerán aquí para tocar el principal.';
+      choicesBox.appendChild(p);
+      return;
+    }
+    list.forEach(function(item){
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'choice';
+      b.setAttribute('role', 'radio');
+      b.setAttribute('aria-checked', item.index === mainIndex ? 'true' : 'false');
+      var dot = document.createElement('span'); dot.className = 'dot'; dot.setAttribute('aria-hidden','true');
+      var span = document.createElement('span'); span.textContent = item.text;
+      b.appendChild(dot); b.appendChild(span);
+      b.addEventListener('click', function(){
+        mainIndex = item.index;
+        mainDesire = item.text;
+        Array.prototype.forEach.call(choicesBox.children, function(c){
+          c.setAttribute('aria-checked', c === b ? 'true' : 'false');
+        });
+        refreshMainDesire();
+      });
+      choicesBox.appendChild(b);
+    });
+  }
+
+  function refreshMainDesire(){
+    var box = document.getElementById('mainDesireBox');
+    var echo = document.getElementById('mainDesireEcho');
+    if (mainDesire){
+      box.textContent = mainDesire; box.classList.remove('empty');
+      echo.textContent = mainDesire; echo.classList.remove('empty');
+    } else {
+      box.textContent = 'Toca uno de tus deseos de arriba: es tu punto de partida.';
+      box.classList.add('empty');
+      echo.textContent = 'Toca tu deseo principal en el Paso 1 y aparecerá aquí.';
+      echo.classList.add('empty');
+    }
+    updateSummary();
+  }
+
+  /* Resumen en vivo, al final de la página */
+  function val(id){ return document.getElementById(id).value.trim(); }
+  function setSum(id, text){
+    var el = document.getElementById(id);
+    el.textContent = text || '—';
+    el.classList.toggle('empty', !text);
+  }
+  function updateSummary(){
+    setSum('sumDesire', mainDesire);
+    setSum('sumS', val('fS'));
+    setSum('sumM', val('fM'));
+    setSum('sumA', val('fA'));
+    setSum('sumR', val('fR'));
+    setSum('sumT', val('fT'));
+    var identity = val('fIdentity');
+    setSum('sumIdentity', identity === 'Soy' ? '' : identity);
+    setSum('sumStep', val('fStep'));
+  }
+  ['fS','fM','fA','fR','fT','fIdentity','fStep'].forEach(function(id){
+    document.getElementById(id).addEventListener('input', updateSummary);
+  });
+
+  document.getElementById('copyBtn').addEventListener('click', function(){
+    var identity = val('fIdentity');
+    var lines = [
+      'TU META EN 3 PASOS',
+      '',
+      'Mi deseo principal: ' + (mainDesire || '—'),
+      '',
+      'Mi meta SMART:',
+      'S · Específica: ' + (val('fS') || '—'),
+      'M · Medible: ' + (val('fM') || '—'),
+      'A · Alcanzable: ' + (val('fA') || '—'),
+      'R · Relevante: ' + (val('fR') || '—'),
+      'T · Tiempo definido: ' + (val('fT') || '—'),
+      '',
+      'Mi identidad: ' + (identity === 'Soy' ? '—' : (identity || '—')),
+      'Mi primer paso (48 horas): ' + (val('fStep') || '—')
+    ];
+    var text = lines.join('\n');
+    var msg = document.getElementById('copiedMsg');
+    function done(){ msg.textContent = '✓ Copiado. Pégalo en tus notas y tenlo a la vista.'; }
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); }
+      catch(e){ msg.textContent = 'No se pudo copiar automáticamente. Mantén pulsado el resumen para copiarlo a mano.'; }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else { fallback(); }
+  });
+
+  document.getElementById('repeatBtn').addEventListener('click', function(){
+    desireInputs.forEach(function(d){ d.value = ''; });
+    ['fS','fM','fA','fR','fT','fStep'].forEach(function(id){
+      document.getElementById(id).value = '';
+    });
+    document.getElementById('fIdentity').value = 'Soy ';
+    mainDesire = '';
+    mainIndex = -1;
+    document.getElementById('copiedMsg').textContent = '';
+    onDesiresChange();
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  onDesiresChange();
+})();
+</script>
+</body>
+</html>
