@@ -92,7 +92,6 @@ h1{font:600 clamp(30px,8vw,38px)/1.05 "Crimson Text",Georgia,serif;margin:18px 0
 .solo h1{margin-top:16px}
 .solo .lead{color:var(--muted);margin:10px 0 18px;max-width:32ch}
 .solo .gift{width:100%;margin-top:0}
-.quiero{font:600 clamp(34px,10vw,44px)/1.05 "Crimson Text",Georgia,serif;color:var(--gold);text-align:center;margin:2px 0 16px;letter-spacing:.01em}
 .back{display:block;text-align:center;margin-top:22px;font-size:13px;color:var(--muted);text-decoration:none}
 .back:hover{color:var(--gold)}
 </style>
@@ -130,7 +129,6 @@ h1{font:600 clamp(30px,8vw,38px)/1.05 "Crimson Text",Georgia,serif;margin:18px 0
    <div class="rainbow" aria-hidden="true" style="margin-top:16px"><i style="background:#EB6B47"></i><i style="background:#8FD3EA"></i><i style="background:#4F8FE6"></i><i style="background:#6DB46A"></i></div>
    <h1>Descubre tu PERSONALIDAD</h1>
    <p class="lead">Test de personalidad gratuito. Descúbrelo gratis en 2 minutos: tu fuerza y tu herida. Escribe tu correo y te lo envío al instante.</p>
-   <h2 class="quiero">Quiero mi test</h2>
    <div class="gift">
     <div id="eo-wrap">
      <script async src="https://eocampaign1.com/form/f3395828-f195-11f1-83ec-3b1ef03e6669.js" data-form="f3395828-f195-11f1-83ec-3b1ef03e6669"></script>
@@ -150,6 +148,23 @@ h1{font:600 clamp(30px,8vw,38px)/1.05 "Crimson Text",Georgia,serif;margin:18px 0
  }
  g.innerHTML=s;
 }
+</script>
+<script>
+(function(){
+ var wrap=document.getElementById('eo-wrap');
+ if(!wrap) return;
+ function rename(){
+  var btns=wrap.querySelectorAll('input[type="submit"],button[type="submit"],button');
+  btns.forEach(function(b){
+   if(b.tagName==='INPUT'){ if(b.value!=='Quiero mi test') b.value='Quiero mi test'; }
+   else if(b.textContent.trim()!=='Quiero mi test'){ b.textContent='Quiero mi test'; }
+  });
+ }
+ rename();
+ var obs=new MutationObserver(rename);
+ obs.observe(wrap,{childList:true,subtree:true});
+ var tries=0, iv=setInterval(function(){ rename(); if(++tries>40) clearInterval(iv); },250);
+})();
 </script>
 </body>
 </html>
